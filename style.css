@@ -1,0 +1,25 @@
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#16130f;color:#f3ead8}
+header{padding:22px 5vw 8px;display:flex;gap:16px;align-items:center}
+.logo{width:56px;height:56px}h1{margin:0;font-family:Georgia,serif;font-size:clamp(26px,4vw,40px);letter-spacing:1px}
+.badge{background:#e0a100;color:#16130f;font:700 12px Arial;padding:3px 10px;border-radius:12px;vertical-align:middle}
+.sub{color:#c9b995}main{padding:16px 5vw 44px;max-width:1180px;margin:auto}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.toolbar input,.toolbar select{padding:11px;border-radius:8px;border:1px solid #5a4d33;background:#241e14;color:#f3ead8;font-size:15px}
+.toolbar input{flex:1;min-width:180px}
+button{background:#e0a100;color:#16130f;border:0;border-radius:8px;padding:11px 16px;font-weight:700;cursor:pointer}
+button.ghost{background:#33291a;color:#f3ead8}button.danger{background:#8f2d22;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:18px}
+.card{background:#241e14;border:1px solid #453823;border-radius:13px;overflow:hidden}
+.poster{height:150px;display:flex;align-items:flex-end;padding:14px;position:relative}
+.poster span{font-family:Georgia,serif;font-size:23px;font-weight:700;line-height:1.15;text-shadow:0 2px 8px rgba(0,0,0,.65)}
+.poster i{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.65);padding:4px 9px;border-radius:12px;font-style:normal;font-weight:700;color:#ffd34d}
+.card .info{padding:13px 15px}.meta{color:#c9b995;font-size:13px;margin:4px 0}
+.stars{font-size:19px;letter-spacing:2px}.stars button{background:none;color:#6d5c3a;padding:2px;font-size:19px}
+.stars button.on{color:#ffd34d}.row{display:flex;gap:8px;margin-top:10px}.row button{flex:1;padding:8px}
+form{background:#241e14;border:1px solid #453823;border-radius:13px;padding:18px;display:none;margin-bottom:18px}
+form.open{display:block}form label{display:block;font-size:13px;color:#c9b995;margin:10px 0 4px}
+form input,form select,form textarea{width:100%;padding:11px;border-radius:8px;border:1px solid #5a4d33;background:#16130f;color:#f3ead8;font-size:15px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}.err{color:#ff9a8a;font-weight:700;min-height:20px}
+.stats{color:#c9b995}.empty{text-align:center;color:#c9b995;padding:44px;border:1px dashed #5a4d33;border-radius:13px}
+footer{text-align:center;padding:24px;color:#9a8a68;font-size:13px}
+@media(max-width:560px){.frow{grid-template-columns:1fr}}
