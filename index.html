@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#6 Top Movies — Beginner</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#16130f;color:#f3ead8}
+header{padding:22px 5vw 8px;display:flex;gap:16px;align-items:center}
+.logo{width:56px;height:56px}h1{margin:0;font-family:Georgia,serif;font-size:clamp(26px,4vw,40px);letter-spacing:1px}
+.badge{background:#e0a100;color:#16130f;font:700 12px Arial;padding:3px 10px;border-radius:12px;vertical-align:middle}
+.sub{color:#c9b995}main{padding:16px 5vw 44px;max-width:1180px;margin:auto}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.toolbar input,.toolbar select{padding:11px;border-radius:8px;border:1px solid #5a4d33;background:#241e14;color:#f3ead8;font-size:15px}
+.toolbar input{flex:1;min-width:180px}
+button{background:#e0a100;color:#16130f;border:0;border-radius:8px;padding:11px 16px;font-weight:700;cursor:pointer}
+button.ghost{background:#33291a;color:#f3ead8}button.danger{background:#8f2d22;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:18px}
+.card{background:#241e14;border:1px solid #453823;border-radius:13px;overflow:hidden}
+.poster{height:150px;display:flex;align-items:flex-end;padding:14px;position:relative}
+.poster span{font-family:Georgia,serif;font-size:23px;font-weight:700;line-height:1.15;text-shadow:0 2px 8px rgba(0,0,0,.65)}
+.poster i{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.65);padding:4px 9px;border-radius:12px;font-style:normal;font-weight:700;color:#ffd34d}
+.card .info{padding:13px 15px}.meta{color:#c9b995;font-size:13px;margin:4px 0}
+.stars{font-size:19px;letter-spacing:2px}.stars button{background:none;color:#6d5c3a;padding:2px;font-size:19px}
+.stars button.on{color:#ffd34d}.row{display:flex;gap:8px;margin-top:10px}.row button{flex:1;padding:8px}
+form{background:#241e14;border:1px solid #453823;border-radius:13px;padding:18px;display:none;margin-bottom:18px}
+form.open{display:block}form label{display:block;font-size:13px;color:#c9b995;margin:10px 0 4px}
+form input,form select,form textarea{width:100%;padding:11px;border-radius:8px;border:1px solid #5a4d33;background:#16130f;color:#f3ead8;font-size:15px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}.err{color:#ff9a8a;font-weight:700;min-height:20px}
+.stats{color:#c9b995}.empty{text-align:center;color:#c9b995;padding:44px;border:1px dashed #5a4d33;border-radius:13px}
+footer{text-align:center;padding:24px;color:#9a8a68;font-size:13px}
+@media(max-width:560px){.frow{grid-template-columns:1fr}}
+</style></head><body>
+<header>
+<svg class="logo" viewBox="0 0 64 64" aria-label="Top Movies logo"><rect x="6" y="14" width="52" height="38" rx="5" fill="#241e14" stroke="#e0a100" stroke-width="3"/><path d="M14 14v38M50 14v38M6 25h8M6 39h8M50 25h8M50 39h8" stroke="#e0a100" stroke-width="3"/><path d="M28 26l14 7-14 7z" fill="#ffd34d"/></svg>
+<div><h1>#6 Top Movies <span class="badge">Beginner</span></h1><div class="sub">Your personal top-movies list. Posters are generated with CSS — no external images.</div></div>
+</header>
+<main>
+<div class="toolbar">
+<input id="search" type="search" placeholder="Search title or director..." aria-label="Search movies">
+<select id="genreFilter" aria-label="Filter by genre"><option value="">All genres</option></select>
+<select id="sort" aria-label="Sort movies">
+<option value="rating">Sort: Highest rated</option><option value="title">Sort: Title A-Z</option>
+<option value="year-desc">Sort: Newest year</option><option value="year-asc">Sort: Oldest year</option>
+</select>
+<button id="addBtn">Add movie</button>
+</div>
+<p class="stats" id="stats"></p>
+<form id="movieForm" novalidate>
+<h2 id="formTitle" style="margin-top:0">Add movie</h2>
+<div class="frow">
+<div><label for="fTitle">Title *</label><input id="fTitle" maxlength="90" placeholder="e.g. Dangal"></div>
+<div><label for="fDirector">Director</label><input id="fDirector" maxlength="70" placeholder="e.g. Nitesh Tiwari"></div>
+<div><label for="fYear">Year *</label><input id="fYear" type="number" min="1888" max="2100" placeholder="2016"></div>
+<div><label for="fGenre">Genre</label><select id="fGenre">
+<option>Drama</option><option>Action</option><option>Comedy</option><option>Thriller</option>
+<option>Sci-Fi</option><option>Romance</option><option>Animation</option><option>Crime</option><option>Other</option>
+</select></div>
+</div>
+<label for="fRating">Your rating (0–10, decimals allowed)</label>
+<input id="fRating" type="number" min="0" max="10" step="0.1" placeholder="8.5">
+<label for="fNote">Note</label><textarea id="fNote" rows="2" maxlength="240" placeholder="Why do you like it?"></textarea>
+<p class="err" id="formErr"></p>
+<div class="row"><button type="submit">Save movie</button><button type="button" class="ghost" id="cancelBtn">Cancel</button></div>
+</form>
+<div class="grid" id="grid"></div>
+<p class="empty" id="empty" hidden>No movies match. Add one or clear the search.</p>
+</main>
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script>
+if(window.Element&&!Element.prototype.scrollIntoView){Element.prototype.scrollIntoView=function(){};}
+
+"use strict";
+const KEY="tousi-top-movies-v1";
+const SEED=[
+{id:1,title:"3 Idiots",director:"Rajkumar Hirani",year:2009,genre:"Comedy",rating:9.2,note:"All is well."},
+{id:2,title:"Dangal",director:"Nitesh Tiwari",year:2016,genre:"Drama",rating:8.8,note:"Wrestling, family, grit."},
+{id:3,title:"Sholay",director:"Ramesh Sippy",year:1975,genre:"Action",rating:8.6,note:"The classic."},
+{id:4,title:"Inception",director:"Christopher Nolan",year:2010,genre:"Sci-Fi",rating:8.9,note:"Dreams inside dreams."},
+{id:5,title:"Spirited Away",director:"Hayao Miyazaki",year:2001,genre:"Animation",rating:9.0,note:"Beautiful and strange."},
+{id:6,title:"Lagaan",director:"Ashutosh Gowariker",year:2001,genre:"Drama",rating:8.4,note:"Cricket against the empire."}
+];
+let movies;
+try{movies=JSON.parse(localStorage.getItem(KEY))||JSON.parse(JSON.stringify(SEED));}catch(e){movies=JSON.parse(JSON.stringify(SEED));}
+let editingId=null;
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(movies));}catch(e){}}
+function hue(title){let h=0;for(const c of title)h=(h*31+c.charCodeAt(0))%360;return h;}
+function esc(s){const d=document.createElement("div");d.textContent=s==null?"":String(s);return d.innerHTML;}
+function renderGenres(){
+  const genres=[...new Set(movies.map(m=>m.genre))].sort();
+  const cur=$("genreFilter").value;
+  $("genreFilter").innerHTML='<option value="">All genres</option>'+genres.map(g=>'<option'+(g===cur?" selected":"")+'>'+esc(g)+"</option>").join("");
+}
+function visibleMovies(){
+  const q=$("search").value.trim().toLowerCase(),g=$("genreFilter").value;
+  let list=movies.filter(m=>(!g||m.genre===g)&&(!q||m.title.toLowerCase().includes(q)||(m.director||"").toLowerCase().includes(q)));
+  const s=$("sort").value;
+  list.sort((a,b)=>s==="title"?a.title.localeCompare(b.title):s==="year-desc"?b.year-a.year:s==="year-asc"?a.year-b.year:b.rating-a.rating);
+  return list;
+}
+function render(){
+  renderGenres();
+  const list=visibleMovies();
+  $("stats").textContent=movies.length+" movie(s) saved on this device · showing "+list.length+
+    (movies.length?" · average rating "+(movies.reduce((s,m)=>s+m.rating,0)/movies.length).toFixed(1)+"/10":"");
+  $("empty").hidden=list.length>0;
+  $("grid").innerHTML=list.map(m=>{
+    const h=hue(m.title),stars=Math.round(m.rating/2);
+    let starBtns="";
+    for(let i=1;i<=5;i++)starBtns+='<button type="button" data-star="'+i+'" data-id="'+m.id+'" class="'+(i<=stars?"on":"")+'" aria-label="Rate '+i+' of 5 stars">&#9733;</button>';
+    return '<article class="card"><div class="poster" style="background:linear-gradient(150deg,hsl('+h+',55%,32%),hsl('+((h+50)%360)+',60%,16%))">'+
+      "<span>"+esc(m.title)+'</span><i>'+Number(m.rating).toFixed(1)+"</i></div>"+
+      '<div class="info"><div class="meta">'+m.year+" · "+esc(m.genre)+(m.director?" · dir. "+esc(m.director):"")+"</div>"+
+      '<div class="stars">'+starBtns+"</div>"+
+      (m.note?'<div class="meta">'+esc(m.note)+"</div>":"")+
+      '<div class="row"><button type="button" class="ghost" data-edit="'+m.id+'">Edit</button>'+
+      '<button type="button" class="danger" data-del="'+m.id+'">Delete</button></div></div></article>';
+  }).join("");
+}
+$("grid").addEventListener("click",e=>{
+  const star=e.target.closest("[data-star]"),edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-del]");
+  if(star){const m=movies.find(x=>x.id==star.dataset.id);if(m){m.rating=Number(star.dataset.star)*2;save();render();}}
+  if(edit)openForm(movies.find(x=>x.id==edit.dataset.edit));
+  if(del){const m=movies.find(x=>x.id==del.dataset.del);
+    if(m&&confirm('Delete "'+m.title+'" from your list?')){movies=movies.filter(x=>x.id!==m.id);save();render();}}
+});
+function openForm(m){
+  editingId=m?m.id:null;
+  $("formTitle").textContent=m?"Edit movie":"Add movie";
+  $("fTitle").value=m?m.title:"";$("fDirector").value=m?m.director||"":"";
+  $("fYear").value=m?m.year:"";$("fGenre").value=m?m.genre:"Drama";
+  $("fRating").value=m?m.rating:"";$("fNote").value=m?m.note||"":"";
+  $("formErr").textContent="";$("movieForm").classList.add("open");$("fTitle").focus();
+  $("movieForm").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("addBtn").onclick=()=>openForm(null);
+$("cancelBtn").onclick=()=>$("movieForm").classList.remove("open");
+$("movieForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const title=$("fTitle").value.trim(),year=Number($("fYear").value),rating=$("fRating").value===""?0:Number($("fRating").value);
+  const thisYear=new Date().getFullYear();
+  if(!title)return $("formErr").textContent="Title is required.";
+  if(!Number.isInteger(year)||year<1888||year>thisYear+2)return $("formErr").textContent="Year must be between 1888 and "+(thisYear+2)+".";
+  if(isNaN(rating)||rating<0||rating>10)return $("formErr").textContent="Rating must be between 0 and 10.";
+  const dup=movies.some(m=>m.id!==editingId&&m.title.toLowerCase()===title.toLowerCase()&&m.year===year);
+  if(dup)return $("formErr").textContent="That movie (same title and year) is already in your list.";
+  const data={title,director:$("fDirector").value.trim(),year,genre:$("fGenre").value,rating,note:$("fNote").value.trim()};
+  if(editingId){Object.assign(movies.find(m=>m.id===editingId),data);}
+  else movies.push(Object.assign({id:Date.now()},data));
+  save();$("movieForm").classList.remove("open");render();
+});
+["search","genreFilter","sort"].forEach(id=>$(id).addEventListener("input",render));
+render();
+</script></body></html>
