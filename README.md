@@ -28,7 +28,7 @@ A personal top-movies list with add/edit/delete, star rating, search, genre filt
 
 ```mermaid
 flowchart LR
-    A[User] --> B[6 Top Movies (Beginner)]
+    A[User] --> B["6 Top Movies (Beginner)"]
     B --> C[Core Features]
     C --> D[Result]
 ```
